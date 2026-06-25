@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Türkiye → Tayland | En Uygun Uçuşlar</title>
+  <style>
+/* ===================================
+   TOKENS
+=================================== */
+:root {
+  /* Renkler */
+  --color-bg: #F5F7FA;
+  --color-surface: #FFFFFF;
+  --color-primary: #0F2A43;
+  --color-primary-light: #1E4B73;
+  --color-accent: #C99A4B;
+  --color-text: #1A2433;
+  --color-text-muted: #5C6B7A;
+  --color-border: #E3E8EE;
+
+  --color-green: #2E9E5B;
+  --color-green-bg: #E7F6ED;
+  --color-orange: #DD8A2E;
+  --color-orange-bg: #FCEFDD;
+  --color-red: #D6483F;
+  --color-red-bg: #FCE9E7;
+
+  /* Tipografi */
+  --font-base: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Boşluk */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  /* Diğer */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --shadow-card: 0 2px 8px rgba(15, 42, 67, 0.06), 0 1px 2px rgba(15, 42, 67, 0.04);
+  --shadow-card-hover: 0 12px 24px rgba(15, 42, 67, 0.12);
+  --transition-base: 200ms ease;
+}
+
+/* ===================================
+   RESET
+=================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-base);
+  background: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.container {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 var(--space-4);
+}
+
+/* ===================================
+   HEADER
+=================================== */
+.site-header {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+  color: #FFFFFF;
+  padding: var(--space-7) 0 var(--space-6);
+  text-align: center;
+}
+
+.site-header__eyebrow {
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  opacity: 0.85;
+  margin-bottom: var(--space-2);
+}
+
+.site-header__title {
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-bottom: var(--space-2);
+}
+
+.site-header__subtitle {
+  font-size: 1rem;
+  opacity: 0.8;
+  font-weight: 400;
+}
+
+/* ===================================
+   FLIGHT GRID
+=================================== */
+.flight-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+  padding: var(--space-6) 0;
+}
+
+@media (min-width: 700px) {
+  .flight-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1080px) {
+  .flight-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-6);
+  }
+}
+
+/* ===================================
+   FLIGHT CARD
+=================================== */
+.flight-card {
+  position: relative;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.flight-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.flight-card__badge {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: var(--space-1) var(--space-3);
+  border-radius: 999px;
+  background: var(--color-accent);
+  color: #FFFFFF;
+  letter-spacing: 0.01em;
+}
+
+.flight-card__badge--cheapest { background: var(--color-green); }
+.flight-card__badge--multiCity { background: var(--color-primary-light); }
+.flight-card__badge--recommended { background: var(--color-accent); }
+
+.flight-card__airline {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.flight-card__route {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.flight-card__route-line {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.flight-card__route-sub {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.flight-card__multicity-note {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-primary-light);
+  background: #EAF1F8;
+  border-radius: var(--radius-sm);
+  padding: var(--space-2) var(--space-3);
+}
+
+.flight-card__dates {
+  display: flex;
+  gap: var(--space-4);
+  font-size: 0.88rem;
+  color: var(--color-text-muted);
+}
+
+.flight-card__dates strong {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.flight-card__transfer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.transfer-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: var(--space-1) var(--space-3);
+  border-radius: 999px;
+}
+
+.transfer-pill--green {
+  background: var(--color-green-bg);
+  color: var(--color-green);
+}
+
+.transfer-pill--orange {
+  background: var(--color-orange-bg);
+  color: var(--color-orange);
+}
+
+.transfer-pill--red {
+  background: var(--color-red-bg);
+  color: var(--color-red);
+  animation: pulse-red 1.8s ease-in-out infinite;
+}
+
+@keyframes pulse-red {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(214, 72, 63, 0.25); }
+  50% { box-shadow: 0 0 0 5px rgba(214, 72, 63, 0.12); }
+}
+
+.flight-card__baggage {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.flight-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+}
+
+.flight-card__price {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.flight-card__price small {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  border: none;
+  padding: var(--space-3) var(--space-4);
+  transition: background var(--transition-base), transform var(--transition-base);
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover {
+  background: var(--color-primary-light);
+}
+
+.btn-accent {
+  background: var(--color-accent);
+  color: #FFFFFF;
+}
+
+.btn-accent:hover {
+  filter: brightness(1.08);
+}
+
+/* ===================================
+   FOOTER
+=================================== */
+.site-footer {
+  padding: var(--space-5) 0 var(--space-7);
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+}
+
+/* ===================================
+   MODAL
+=================================== */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+}
+
+.modal.is-open {
+  display: block;
+}
+
+.modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 30, 45, 0.55);
+  backdrop-filter: blur(2px);
+}
+
+.modal__panel {
+  position: absolute;
+  inset: 0;
+  background: var(--color-surface);
+  overflow-y: auto;
+  padding: var(--space-5);
+  animation: modal-in var(--transition-base);
+}
+
+@keyframes modal-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.modal__close {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  font-size: 1rem;
+  color: var(--color-text-muted);
+  z-index: 2;
+}
+
+.modal__close:hover {
+  background: var(--color-border);
+}
+
+.modal-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: var(--space-1);
+  padding-right: var(--space-6);
+}
+
+.modal-subtitle {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-5);
+}
+
+.modal-section {
+  margin-bottom: var(--space-5);
+}
+
+.modal-section__title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-2);
+}
+
+.modal-route-block {
+  background: var(--color-bg);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  margin-bottom: var(--space-3);
+}
+
+.modal-route-block__label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-primary-light);
+  margin-bottom: var(--space-2);
+}
+
+.modal-route-block__line {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: var(--space-1);
+}
+
+.modal-route-block__times {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.modal-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+}
+
+@media (min-width: 480px) {
+  .modal-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.modal-fact {
+  font-size: 0.88rem;
+}
+
+.modal-fact strong {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: var(--space-1);
+}
+
+.modal-description {
+  font-size: 0.92rem;
+  color: var(--color-text);
+  line-height: 1.6;
+}
+
+.modal-price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--color-bg);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.modal-price-row__value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.modal-price-row__note {
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.modal-cta {
+  width: 100%;
+  padding: var(--space-4);
+  font-size: 1rem;
+}
+
+/* Desktop: ortalanmış popup modal */
+@media (min-width: 700px) {
+  .modal__panel {
+    inset: auto;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(560px, 92vw);
+    max-height: 85vh;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card-hover);
+  }
+}
+
+</style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <p class="site-header__eyebrow">🇹🇷 Türkiye → 🇹🇭 Tayland</p>
+      <h1 class="site-header__title">En Uygun Uçuşlar</h1>
+      <p class="site-header__subtitle">Gidiş-dönüş ve çoklu şehir uçuşlarını karşılaştır.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="flightList" class="flight-grid" aria-label="Uçuş listesi">
+      <!-- Uçuş kartları JavaScript tarafından buraya render edilir -->
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Bu site rezervasyon işlemi gerçekleştirmez. Fiyat ve rezervasyon için ilgili havayolu/acente sayfasına yönlendirilirsiniz.</p>
+    </div>
+  </footer>
+
+  <!-- Detay Modalı -->
+  <div id="flightModal" class="modal" aria-hidden="true">
+    <div class="modal__backdrop" data-close="true"></div>
+    <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal__close" type="button" data-close="true" aria-label="Kapat">✕</button>
+      <div id="modalContent" class="modal__content">
+        <!-- Modal içeriği JavaScript tarafından doldurulur -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+/* ===================================
+   VERİ
+   Yeni uçuş eklemek için bu diziye yeni obje eklemek yeterlidir.
+=================================== */
+const flights = [
+  {
+    id: 1,
+    badge: { text: "🔥 EN UCUZ", type: "cheapest" },
+    airline: "Gulf Air",
+    from: "İstanbul (IST)",
+    to: "Bangkok (BKK)",
+    returnFrom: "Bangkok (BKK)",
+    returnTo: "İstanbul (IST)",
+    departureDate: "2026-09-02",
+    returnDate: "2026-09-14",
+    departureTime: "16:00",
+    arrivalTime: "09:45 (+1 gün)",
+    returnDepartureTime: "20:15",
+    returnArrivalTime: "05:15 (+1 gün)",
+    cabin: "Ekonomi",
+    duration: "13 saat 45 dakika",
+    returnDuration: "13 saat",
+    transfer: "Bahreyn",
+    transferTime: "2 saat 25 dakika",
+    returnTransferTime: "1 saat 25 dakika",
+    baggage: { personalItem: "Dahil", cabin: "1 × 6 kg", checked: "25 kg" },
+    price: 51249,
+    currency: "TRY",
+    description: "İstanbul → Bahreyn → Bangkok gidiş, Bangkok → Bahreyn → İstanbul dönüş. Gulf Air ile ekonomi sınıfı.",
+    link: "https://tr.gotogate.com/rf/traveler-details"
+  },
+  {
+    id: 2,
+    badge: { text: "🌏 ÇOKLU ŞEHİR", type: "multiCity", subText: "Phuket gidişli • Bangkok dönüşlü" },
+    airline: "Etihad Airways",
+    from: "İstanbul (IST)",
+    to: "Phuket (HKT)",
+    returnFrom: "Bangkok (BKK)",
+    returnTo: "İstanbul (IST)",
+    departureDate: "2026-09-03",
+    returnDate: "2026-09-15",
+    departureTime: "13:50",
+    arrivalTime: "23:50 (+1 gün)",
+    returnDepartureTime: "15:55",
+    returnArrivalTime: "12:35 (+1 gün)",
+    cabin: "Ekonomi",
+    duration: "30 saat",
+    returnDuration: "24 saat 40 dakika",
+    transfer: "Abu Dhabi",
+    transferTime: "18 saat 40 dakika",
+    returnTransferTime: "13 saat 30 dakika",
+    baggage: { personalItem: "Dahil", cabin: "1 × 7 kg", checked: "25 kg" },
+    price: 53966.32,
+    currency: "TRY",
+    description: "İstanbul → Abu Dhabi → Phuket gidiş, Bangkok → Abu Dhabi → İstanbul dönüş. Etihad Airways ile ekonomi sınıfı. Bu uçuş çoklu şehir uçuşudur: Phuket gidişli, Bangkok dönüşlüdür.",
+    link: "https://tr.trip.com/flights/passenger?pagesource=metaList&triptype=MT&class=Y&quantity=2&childqty=0&babyqty=0&initialSource=meta&jumpTime=1782383890&multdcity0=IST&multacity0=HKT&multddate0=2026-09-03&multdcity1=BKK&multacity1=IST&multddate1=2026-09-15&txid=1737b852-c989-432e-9543-d75809bb62fc&remarkTokenKey=3512ab5b811b4daa6d59e5b03d648f44&midSelectPrice=53966.32&skyscanner_redirectid=-9JxATcHSoKLTcJ3I0rPuQ&locale=tr-TR&curr=TRY"
+  },
+  {
+    id: 3,
+    badge: null,
+    airline: "Air Arabia",
+    from: "İstanbul (IST)",
+    to: "Bangkok (BKK)",
+    returnFrom: "Bangkok (BKK)",
+    returnTo: "İstanbul (IST)",
+    departureDate: "2026-09-02",
+    returnDate: "2026-09-14",
+    departureTime: "14:10",
+    arrivalTime: "10:20 (+1 gün)",
+    returnDepartureTime: "18:25",
+    returnArrivalTime: "13:20 (+1 gün)",
+    cabin: "Ekonomi",
+    duration: "20 saat 10 dakika",
+    returnDuration: "18 saat 55 dakika",
+    transfer: "Sharjah",
+    transferTime: "5 saat 10 dakika",
+    returnTransferTime: "10 saat 35 dakika",
+    baggage: { personalItem: "Maksimum 3 kg", cabin: "1 × 7 kg", checked: "20 kg" },
+    meals: "Sandviç + Su",
+    seat: "8. sıradan itibaren koltuk seçimi",
+    price: 55969.11,
+    currency: "TRY",
+    description: "İstanbul → Sharjah → Bangkok gidiş, Bangkok → Sharjah → İstanbul dönüş. Air Arabia ile ekonomi sınıfı.",
+    link: "https://reservations.airarabia.com/service-app/ibe/reservation.html?skyscanner_redirectid=F_KUSFPORmyeGXB1QeHQxQ&utm_source=skyscanner&utm_medium=referral&utm_campaign=TR#/fare/tr/TRY/TR/IST/BKK/02-09-2026/14-09-2026/2/0/0/Y/"
+  },
+  {
+    id: 4,
+    badge: { text: "⭐ ÖNERİLEN", type: "recommended" },
+    airline: "Gulf Air",
+    from: "İstanbul (IST)",
+    to: "Bangkok (BKK)",
+    returnFrom: "Bangkok (BKK)",
+    returnTo: "İstanbul (IST)",
+    departureDate: "2026-09-03",
+    returnDate: "2026-09-15",
+    departureTime: "06:15",
+    arrivalTime: "09:45 (+1 gün)",
+    returnDepartureTime: "20:15",
+    returnArrivalTime: "05:15 (+1 gün)",
+    cabin: "Ekonomi",
+    duration: "23 saat 30 dakika",
+    returnDuration: "13 saat",
+    transfer: "Bahreyn",
+    transferTime: "12 saat 10 dakika",
+    returnTransferTime: "1 saat 25 dakika",
+    baggage: { personalItem: "Dahil", cabin: "1 × 6 kg", checked: "25 kg" },
+    price: 52869.56,
+    currency: "TRY",
+    description: "İstanbul → Bahreyn → Bangkok gidiş, Bangkok → Bahreyn → İstanbul dönüş. Gulf Air ile ekonomi sınıfı. Fiyat, bagaj ve dönüş aktarma süresi açısından önerilen uçuş.",
+    link: "https://tr.trip.com/flights/passenger?pagesource=list&triptype=RT&class=Y&quantity=2&childqty=0&babyqty=0&initialSource=meta&jumpTime=1782385224&dcity=ist&acity=bkk&ddate=2026-09-03&dcityName=Istanbul&acityName=Bangkok&rdate=2026-09-15&remarkTokenKey=371e009ca571e3531881d22e91993fb7&midSelectPrice=52869.56&skyscanner_redirectid=BIuxtLnKSOGaP48X9pPhiQ&locale=tr-TR&curr=TRY"
+  }
+];
+
+/* ===================================
+   YARDIMCI FONKSİYONLAR
+=================================== */
+
+// "5 saat 10 dakika" -> 310 (dakika). Eksik kısımlar 0 sayılır.
+function parseDurationToMinutes(durationText) {
+  if (!durationText) return 0;
+  const hoursMatch = durationText.match(/(\d+)\s*saat/);
+  const minutesMatch = durationText.match(/(\d+)\s*dakika/);
+  const hours = hoursMatch ? parseInt(hoursMatch[1], 10) : 0;
+  const minutes = minutesMatch ? parseInt(minutesMatch[1], 10) : 0;
+  return hours * 60 + minutes;
+}
+
+// Aktarma süresine göre renk sınıfı döndürür.
+function getTransferColorClass(durationText) {
+  const totalMinutes = parseDurationToMinutes(durationText);
+  if (totalMinutes <= 180) return "transfer-pill--green";
+  if (totalMinutes <= 480) return "transfer-pill--orange";
+  return "transfer-pill--red";
+}
+
+// Sayıyı Türk Lirası formatına çevirir. Örn: 51249 -> "₺51.249"
+function formatPriceTRY(amount) {
+  const hasDecimals = amount % 1 !== 0;
+  const formatted = amount.toLocaleString("tr-TR", {
+    minimumFractionDigits: hasDecimals ? 2 : 0,
+    maximumFractionDigits: 2
+  });
+  return `₺${formatted}`;
+}
+
+/* ===================================
+   KART RENDER
+=================================== */
+
+function createBadgeHTML(badge) {
+  if (!badge) return "";
+  return `
+    <span class="flight-card__badge flight-card__badge--${badge.type}">${badge.text}</span>
+  `;
+}
+
+function createTransferPillHTML(label, durationText) {
+  const colorClass = getTransferColorClass(durationText);
+  return `<span class="transfer-pill ${colorClass}">${label}: ${durationText}</span>`;
+}
+
+function createFlightCardHTML(flight) {
+  const multiCityNote = flight.badge && flight.badge.subText
+    ? `<p class="flight-card__multicity-note">${flight.badge.subText}</p>`
+    : "";
+
+  return `
+    <article class="flight-card" data-flight-id="${flight.id}">
+      ${createBadgeHTML(flight.badge)}
+
+      <p class="flight-card__airline">${flight.airline}</p>
+
+      <div class="flight-card__route">
+        <p class="flight-card__route-line">${flight.from} → ${flight.to}</p>
+        <p class="flight-card__route-sub">Dönüş: ${flight.returnFrom} → ${flight.returnTo}</p>
+      </div>
+
+      ${multiCityNote}
+
+      <div class="flight-card__dates">
+        <span>Gidiş: <strong>${formatDate(flight.departureDate)}</strong></span>
+        <span>Dönüş: <strong>${formatDate(flight.returnDate)}</strong></span>
+      </div>
+
+      <div class="flight-card__transfer">
+        ${createTransferPillHTML("Gidiş aktarma (" + flight.transfer + ")", flight.transferTime)}
+        ${createTransferPillHTML("Dönüş aktarma (" + flight.transfer + ")", flight.returnTransferTime)}
+      </div>
+
+      <p class="flight-card__baggage">🧳 Kabin ${flight.baggage.cabin} · Bagaj ${flight.baggage.checked}</p>
+
+      <div class="flight-card__footer">
+        <p class="flight-card__price">${formatPriceTRY(flight.price)}<br><small>👥 2 kişi toplam</small></p>
+        <button class="btn btn-primary" data-action="open-modal" data-flight-id="${flight.id}">
+          Detayları Gör
+        </button>
+      </div>
+    </article>
+  `;
+}
+
+// "2026-09-02" -> "02 Eyl 2026"
+function formatDate(dateString) {
+  const date = new Date(dateString);
+  return date.toLocaleDateString("tr-TR", { day: "2-digit", month: "short", year: "numeric" });
+}
+
+function renderFlightList() {
+  const listContainer = document.getElementById("flightList");
+  const sortedFlights = [...flights].sort((a, b) => a.price - b.price);
+  listContainer.innerHTML = sortedFlights.map(createFlightCardHTML).join("");
+}
+
+/* ===================================
+   MODAL
+=================================== */
+
+const modalEl = document.getElementById("flightModal");
+const modalContentEl = document.getElementById("modalContent");
+
+function createModalContentHTML(flight) {
+  return `
+    <h2 id="modalTitle" class="modal-title">${flight.airline}</h2>
+    <p class="modal-subtitle">${flight.from} → ${flight.to} · ${flight.returnFrom} → ${flight.returnTo}</p>
+
+    <div class="modal-section">
+      <p class="modal-section__title">Gidiş</p>
+      <div class="modal-route-block">
+        <p class="modal-route-block__label">${flight.from} → ${flight.to}</p>
+        <p class="modal-route-block__line">${flight.departureTime} – ${flight.arrivalTime}</p>
+        <p class="modal-route-block__times">Toplam süre: ${flight.duration}</p>
+        ${createTransferPillHTML("Aktarma (" + flight.transfer + ")", flight.transferTime)}
+      </div>
+    </div>
+
+    <div class="modal-section">
+      <p class="modal-section__title">Dönüş</p>
+      <div class="modal-route-block">
+        <p class="modal-route-block__label">${flight.returnFrom} → ${flight.returnTo}</p>
+        <p class="modal-route-block__line">${flight.returnDepartureTime} – ${flight.returnArrivalTime}</p>
+        <p class="modal-route-block__times">Toplam süre: ${flight.returnDuration}</p>
+        ${createTransferPillHTML("Aktarma (" + flight.transfer + ")", flight.returnTransferTime)}
+      </div>
+    </div>
+
+    <div class="modal-section">
+      <p class="modal-section__title">Uçuş Bilgileri</p>
+      <div class="modal-grid">
+        <p class="modal-fact"><strong>Havayolu</strong>${flight.airline}</p>
+        <p class="modal-fact"><strong>Kabin Sınıfı</strong>${flight.cabin}</p>
+        <p class="modal-fact"><strong>Kişisel Eşya</strong>${flight.baggage.personalItem}</p>
+        <p class="modal-fact"><strong>Kabin Bagajı</strong>${flight.baggage.cabin}</p>
+        <p class="modal-fact"><strong>Bagaj (Checked)</strong>${flight.baggage.checked}</p>
+        <p class="modal-fact"><strong>Gidiş Tarihi</strong>${formatDate(flight.departureDate)}</p>
+        <p class="modal-fact"><strong>Dönüş Tarihi</strong>${formatDate(flight.returnDate)}</p>
+      </div>
+    </div>
+
+    <div class="modal-section">
+      <p class="modal-section__title">Açıklama</p>
+      <p class="modal-description">${flight.description}</p>
+    </div>
+
+    <div class="modal-price-row">
+      <span>Toplam Fiyat<br><small class="modal-price-row__note">👥 2 kişi toplam</small></span>
+      <span class="modal-price-row__value">${formatPriceTRY(flight.price)}</span>
+    </div>
+
+    <a class="btn btn-accent modal-cta" href="${flight.link}" target="_blank" rel="noopener noreferrer">
+      Uçuş Sayfasına Git
+    </a>
+  `;
+}
+
+function openModal(flightId) {
+  const flight = flights.find((f) => f.id === Number(flightId));
+  if (!flight) return;
+
+  modalContentEl.innerHTML = createModalContentHTML(flight);
+  modalEl.classList.add("is-open");
+  modalEl.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+}
+
+function closeModal() {
+  modalEl.classList.remove("is-open");
+  modalEl.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+}
+
+/* ===================================
+   OLAY DİNLEYİCİLERİ
+=================================== */
+
+function initEventListeners() {
+  // Kart içindeki "Detayları Gör" butonları (event delegation)
+  document.getElementById("flightList").addEventListener("click", (event) => {
+    const trigger = event.target.closest('[data-action="open-modal"]');
+    if (!trigger) return;
+    openModal(trigger.dataset.flightId);
+  });
+
+  // Modal kapatma tetikleyicileri (backdrop + kapatma butonu)
+  modalEl.addEventListener("click", (event) => {
+    if (event.target.dataset.close === "true") {
+      closeModal();
+    }
+  });
+
+  // ESC tuşu ile kapatma
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && modalEl.classList.contains("is-open")) {
+      closeModal();
+    }
+  });
+}
+
+/* ===================================
+   BAŞLATMA
+=================================== */
+
+function init() {
+  renderFlightList();
+  initEventListeners();
+}
+
+document.addEventListener("DOMContentLoaded", init);
+
+</script>
+</body>
+</html>
